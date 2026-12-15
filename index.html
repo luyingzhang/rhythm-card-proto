@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>節奏卡牌對戰原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>節奏卡牌對戰原型</h1>
+  <p id="roundInfo" aria-live="polite">第 1 回合</p>
+</header>
+
+<main>
+  <section class="stats" aria-label="雙方狀態">
+    <div class="side enemy">
+      <h2>電腦</h2>
+      <div class="bar"><div id="eHpBar"></div></div>
+      <p>生命 <strong id="eHp">20</strong>　護盾 <strong id="eBlock">0</strong></p>
+    </div>
+    <div class="side you">
+      <h2>玩家</h2>
+      <div class="bar"><div id="pHpBar"></div></div>
+      <p>生命 <strong id="pHp">20</strong>　護盾 <strong id="pBlock">0</strong></p>
+      <p>能量 <strong id="pEnergy">4</strong> / <span id="maxEnergy">4</span>　<span id="pStatus" class="status"></span></p>
+    </div>
+  </section>
+
+  <section aria-label="手牌">
+    <h2>手牌 <small>（點選或拖曳到下方出牌區；鍵盤按 1～3）</small></h2>
+    <div id="hand" class="hand"></div>
+    <div id="dropzone" class="drop" aria-hidden="true">拖曳卡牌到這裡出牌</div>
+    <button id="endBtn" class="big">結束回合</button>
+  </section>
+
+  <section aria-label="戰鬥紀錄">
+    <h2>戰鬥紀錄</h2>
+    <ol id="log" class="log" aria-live="polite"></ol>
+  </section>
+
+  <section aria-label="戰績與說明">
+    <button id="restartBtn" class="big alt">重新開始</button>
+    <p id="record"></p>
+    <button id="clearBtn" class="small">清除戰績（localStorage）</button>
+    <details open>
+      <summary>玩法說明</summary>
+      <ul>
+        <li>雙方各有生命，每回合你抽手牌並用能量出牌，按「結束回合」後電腦行動。</li>
+        <li><b>攻擊</b>：造成傷害（先扣護盾）。<b>防禦</b>：獲得護盾，持續到你下個回合開始。<b>蓄力</b>：標記下一張攻擊加成。</li>
+        <li><b>順序效果</b>：先蓄力再攻擊 → 傷害 +50%（並加上蓄力牌數值）；先防禦再攻擊 → 該攻擊傷害減半。兩者同時存在時倍率相乘。</li>
+        <li>未出的手牌會棄掉；每回合結束順序狀態清空。生命歸零者落敗。</li>
+        <li>卡牌與規則數值在 <code>config.js</code>，修改後重新整理即可。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<div id="overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="modal">
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <button id="againBtn" class="big">再玩一次</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
